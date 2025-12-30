@@ -253,68 +253,67 @@ export function EmergencyRegistration() {
                   <SelectItem value="Police">Police</SelectItem>
                   <SelectItem value="Other">Other</SelectItem>
                 </SelectContent>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex items-center space-x-2 border p-3 rounded-md bg-red-50 dark:bg-red-900/20 border-red-200">
-            <Checkbox
-              id="isMLC"
-              checked={watch('isMLC')}
-              onCheckedChange={(checked) => setValue('isMLC', checked === true)}
-            />
-            <div>
-              <Label htmlFor="isMLC" className="cursor-pointer font-bold text-red-700 dark:text-red-400">
-                Medico-Legal Case (MLC)
-              </Label>
-              <p className="text-xs text-muted-foreground">
-                Check if this case involves police intimation (Accident, Assault, Poisoning, etc.)
-              </p>
+              </Select>
             </div>
-          </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="condition">Condition/Chief Complaint *</Label>
-            <Textarea
-              id="condition"
-              placeholder="e.g., Cardiac arrest, Trauma, Unconscious"
-              {...register('condition')}
-              rows={3}
-              disabled={isSubmitting}
-            />
-            {errors.condition && (
-              <p className="text-sm text-destructive">{errors.condition.message}</p>
-            )}
-          </div>
+            <div className="flex items-center space-x-2 border p-3 rounded-md bg-red-50 dark:bg-red-900/20 border-red-200">
+              <Checkbox
+                id="isMLC"
+                checked={watch('isMLC')}
+                onCheckedChange={(checked) => setValue('isMLC', checked === true)}
+              />
+              <div>
+                <Label htmlFor="isMLC" className="cursor-pointer font-bold text-red-700 dark:text-red-400">
+                  Medico-Legal Case (MLC)
+                </Label>
+                <p className="text-xs text-muted-foreground">
+                  Check if this case involves police intimation (Accident, Assault, Poisoning, etc.)
+                </p>
+              </div>
+            </div>
 
-          <div className="flex gap-4">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => navigate('/patients')}
-              disabled={isSubmitting}
-              className="flex-1"
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="flex-1 bg-red-600 hover:bg-red-700"
-            >
-              {isSubmitting ? (
-                'Registering...'
-              ) : (
-                <>
-                  <AlertTriangle className="mr-2 h-4 w-4" />
-                  Register Emergency Patient
-                </>
+            <div className="space-y-2">
+              <Label htmlFor="condition">Condition/Chief Complaint *</Label>
+              <Textarea
+                id="condition"
+                placeholder="e.g., Cardiac arrest, Trauma, Unconscious"
+                {...register('condition')}
+                rows={3}
+                disabled={isSubmitting}
+              />
+              {errors.condition && (
+                <p className="text-sm text-destructive">{errors.condition.message}</p>
               )}
-            </Button>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+            </div>
+
+            <div className="flex gap-4">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => navigate('/patients')}
+                disabled={isSubmitting}
+                className="flex-1"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="flex-1 bg-red-600 hover:bg-red-700"
+              >
+                {isSubmitting ? (
+                  'Registering...'
+                ) : (
+                  <>
+                    <AlertTriangle className="mr-2 h-4 w-4" />
+                    Register Emergency Patient
+                  </>
+                )}
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
     </div >
   )
 }
